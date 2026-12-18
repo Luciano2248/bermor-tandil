@@ -5,7 +5,7 @@ const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerC
 const status=item=>!item.enabled?'No disponible':item.status||'Consultar';
 async function init(){
   try {let r=await fetch('/api/catalog',{cache:'no-store'});if(!r.ok)throw Error();let body=await r.json(); catalog=body.items;}
-  catch {catalog=await fetch('/data/catalog.json').then(r=>r.json());$('#catalog-status').textContent='Catálogo de referencia';}
+  catch {catalog=(await fetch('/data/catalog.json').then(r=>r.json())).map(i=>({...i,enabled:false}));$('#catalog-status').textContent='No se pudo comprobar la disponibilidad';}
   filters();render();
 }
 function filters(){
@@ -28,3 +28,4 @@ $('.close').onclick=()=>$('#quote').close();$('#quote').onclick=e=>{if(e.target=
 $('#search').oninput=()=>{limit=12;render()};$('#availability').onchange=()=>{limit=12;render()};$('#showMore').onclick=()=>{limit+=12;render()};
 $('.mobile-menu').onclick=()=>{let nav=$('nav');nav.classList.toggle('open');$('.mobile-menu').setAttribute('aria-expanded',nav.classList.contains('open'))};document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{$('nav').classList.remove('open');$('.mobile-menu').setAttribute('aria-expanded','false')});
 init();
+
