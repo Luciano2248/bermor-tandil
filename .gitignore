@@ -1,0 +1,4 @@
+.local-catalog.json
+.env*
+.vercel
+node_modules
